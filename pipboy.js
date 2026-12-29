@@ -76,3 +76,14 @@ client.on(Events.GuildMemberAdd, (member) => {
 
 
 client.login(process.env.DISCORD_TOKEN)
+
+// ping Render host
+const http = require('http');
+const PORT = process.env.PORT || 3000;
+
+http.createServer((req, res) => {
+  res.writeHead(200);
+  res.end('Pip-Boy is alive!');
+}).listen(PORT, () => {
+  console.log(`Health server listening on port ${PORT}`);
+});
