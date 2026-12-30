@@ -44,7 +44,7 @@ client.on(Events.MessageCreate, async (message) => {
       '• `!help` — Show this command list'
       // TODO addd command list
     ].join('\n')
-    return helpTexts
+    return message.reply(helpTexts)
   }
 
   //check if '!ask'
