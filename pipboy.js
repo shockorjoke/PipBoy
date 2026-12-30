@@ -2,7 +2,7 @@
 require('dotenv').config();
 
 //import classes from discord.js
-const { Client, GatewayIntentBits, Events, MembershipScreeningFieldType } = require('discord.js');
+const { Client, GatewayIntentBits, Events, MembershipScreeningFieldType, ActivityType } = require('discord.js');
 
 // import agent AI
 const { askAI } = require('./ai.js');
@@ -20,6 +20,7 @@ const client = new Client({
 
 // Listen for events and log in
 client.once(Events.ClientReady, (readyClient) => {
+  readyClient.user.setActivity('"ask <question>' , {type: ActivityType.Listening});
   console.log(`Pip-Boy is online as ${readyClient.user.tag}!`)
 });
 
@@ -32,6 +33,18 @@ client.on(Events.MessageCreate, async (message) => {
   //check if on
   if (message.content === '!ping') {
     message.reply('Pip-Boy online!')
+  }
+
+  //check if !help
+  if (message.content === '!help') {
+    const helpTexts = [
+      '**Pip-Boy 3600 Availble Commands:**',
+      '• `!ping` — Check if Pip-Boy is online',
+      '• `!ask <question>` — Ask the AI (remembers recent channel chat)',
+      '• `!help` — Show this command list'
+      // TODO addd command list
+    ].join('\n')
+    return helpTexts
   }
 
   //check if '!ask'
