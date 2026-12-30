@@ -43,7 +43,7 @@ client.on(Events.MessageCreate, async (message) => {
       '• `!ask <question>` — Ask the AI (remembers recent channel chat)',
       '• `!help` — Show this command list'
       // TODO addd command list
-    ].join('\n')
+    ].join('\n');
     return message.reply(helpTexts)
   }
 
