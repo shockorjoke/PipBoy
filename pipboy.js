@@ -86,17 +86,31 @@ client.on(Events.GuildMemberAdd, (member) => {
     }
 });
 
+// Bot logs unexpected error instead of shutting down
+process.on('unhandledRejection', (err) => console.error('Unhandled Rejection:', err));
+process.on('uncaughtException', (err) => console.error('Uncaught Exception:', err));
 
-
-client.login(process.env.DISCORD_TOKEN)
-
-// ping Render host
+// 2. Setup: Load Node's built-in web tools and get Render's assigned network port
+// load web tool for create webserver, secure web request and Port
 const http = require('http');
+const https = require('https');
 const PORT = process.env.PORT || 3000;
 
+// respond with "200 OK" when UptimeRobot or a browser visits render url 
 http.createServer((req, res) => {
-  res.writeHead(200);
-  res.end('Pip-Boy is alive!');
-}).listen(PORT, () => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' }); //  the server is healthy (200), erwartet ein plain text
+  res.end('Pip-Boy is alive!');                         // send plain text message and finish response
+}).listen(PORT, '0.0.0.0', () => {                      // Bind to 0.0.0.0 so Render's router can reach it
   console.log(`Health server listening on port ${PORT}`);
 });
+
+// self visit render url every 10 min to prevent sleep from free render 
+setInterval(() => {
+  https.get('https://onrender.com', (res) => { // Send GET request to render url
+    console.log(`Self-ping status: ${res.statusCode}`);    // Log "200" in Render to confirm it worked
+  }).on('error', (err) => console.error('Self-ping error:', err.message)); // Catch any network hiccup safely
+}, 10 * 60 * 1000); 
+
+
+client.login(process.env.DISCORD_TOKEN);
+
