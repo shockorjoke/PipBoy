@@ -106,7 +106,7 @@ http.createServer((req, res) => {
 
 // self visit render url every 10 min to prevent sleep from free render 
 setInterval(() => {
-  https.get('https://onrender.com', (res) => { // Send GET request to render url
+  https.get('https://pipboy-8jwo.onrender.com', (res) => { // Send GET request to render url
     console.log(`Self-ping status: ${res.statusCode}`);    // Log "200" in Render to confirm it worked
   }).on('error', (err) => console.error('Self-ping error:', err.message)); // Catch any network hiccup safely
 }, 10 * 60 * 1000); 
